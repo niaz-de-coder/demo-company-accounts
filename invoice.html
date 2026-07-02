@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Invoice Manager</title>
+    <link rel="stylesheet" href="invoice.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="invoice-container">
+        <header class="invoice-header">
+            <h2>Create New Invoice</h2>
+            <p>Fill in the details below to record your business transaction.</p>
+        </header>
+
+        <form id="invoiceForm">
+            <div class="form-section row">
+                <div class="form-group col-3">
+                    <label for="invoiceNumber">Invoice Number</label>
+                    <input type="text" name="invoiceNumber" id="invoiceNumber" placeholder="INV-2026-001" required>
+                </div>
+                <div class="form-group col-3">
+                    <label for="invoiceDate">Date of Issue</label>
+                    <input type="date" name="invoiceDate" id="invoiceDate" required>
+                </div>
+                <div class="form-group col-6">
+                    <label for="invoiceTo">Invoice To (Client Name / Company)</label>
+                    <input type="text" name="invoiceTo" id="invoiceTo" placeholder="Acme Corp Ltd." required>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="items-section">
+                <h3>Line Items</h3>
+                <div id="itemsContainer">
+                    <div class="item-row">
+                        <div class="form-group col-4">
+                            <label>Product/Service Name</label>
+                            <input type="text" name="prodName" class="prodName" placeholder="e.g. Premium Consulting" required>
+                        </div>
+                        <div class="form-group col-2">
+                            <label>Qty / Amount</label>
+                            <input type="number" name="prodAmount" class="prodAmount" min="1" placeholder="1" required>
+                        </div>
+                        <div class="form-group col-2">
+                            <label>Price</label>
+                            <input type="number" name="prodPrice" class="prodPrice" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group col-2">
+                            <label>Status</label>
+                            <select name="prodStatus" class="prodStatus" required>
+                                <option value="Paid">Paid</option>
+                                <option value="Unpaid" selected>Unpaid</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-2">
+                            <label>Type</label>
+                            <select name="prodCategory" class="prodCategory" required>
+                                <option value="Sale" selected>Sale</option>
+                                <option value="Buy">Buy</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-remove" title="Remove Item" onclick="removeItem(this)">×</button>
+                    </div>
+                </div>
+
+                <button type="button" id="addProduct" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Add line item
+                </button>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Submit Invoice</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="invoice.js"></script>
+</body>
+</html>
